@@ -1,0 +1,37 @@
+# Why this workflow exists
+# ------------------------
+# The PX4 fork LEVITUM-e-V/PX4-Autopilot uses this repository (branch `levitum`) as the
+# submodule Tools/simulation/gz and pins one exact commit. On every push to `levitum` this
+# workflow tells the fork, which then moves the pin on its branches levitum-dev and
+# levitum-next (workflow update-gz-submodule.yml in the fork, see its header comment).
+#
+# Setup
+# -----
+# Needs the repository secret FORK_DISPATCH_TOKEN: a fine-grained personal access token with
+# owner LEVITUM-e-V, repository PX4-Autopilot only, permission Contents: read and write
+# (that is what GitHub requires to send a repository_dispatch event).
+# Without the secret this workflow does nothing and fails no push; the fork also checks this
+# branch every hour, so the pin follows with a delay of up to an hour.
+name: Notify the PX4 fork
+
+on:
+  push:
+    branches: [levitum]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send gz-models-updated to the fork
+        env:
+          TOKEN: ${{ secrets.FORK_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "No FORK_DISPATCH_TOKEN secret: skipping. The fork's hourly check will pick up this push."
+            exit 0
+          fi
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/LEVITUM-e-V/PX4-Autopilot/dispatches \
+            -d '{"event_type":"gz-models-updated"}'
