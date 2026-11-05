@@ -8,7 +8,7 @@
     <link name='base_link'>
       <pose>0 0 0 0 0 0</pose> <!-- Position of P5 Frame relative to inertial frame -->
       <inertial>
-        <pose> -0.1 0 0.0277 0 0 0</pose> <!-- Position of inertia tensor relative to base_link frame (center of gravity) -->
+        <pose> 0.04 0 0.0277 0 0 0</pose> <!-- Position of inertia tensor relative to base_link frame (center of gravity): ESTIMATE x=+0.04 = 1.1 m aft of nose (nose at +1.14), user-given 2026-11-05, replace with CAD -->
         <mass>25</mass>
         <inertia> <!-- Inertia characteristics of base_link -->
           <!-- Seems to be right. Check with structure/PD team-->
@@ -763,7 +763,7 @@
       <cla_stall>-0.95</cla_stall>
       <cda_stall>0.8362</cda_stall>
       <cma_stall>0</cma_stall>
-      <cp>1.19 0.395 0</cp>
+      <cp>1.014 0.395 0</cp>
       <area>0.249</area>
       <air_density>1.2</air_density>
       <forward>0.999 0 0.0349</forward>
@@ -787,7 +787,7 @@
       <cla_stall>-0.95</cla_stall>
       <cda_stall>0.8362</cda_stall>
       <cma_stall>0</cma_stall>
-      <cp>1.19 -0.395 0</cp>
+      <cp>1.014 -0.395 0</cp>
       <area>0.249</area>
       <air_density>1.2</air_density>
       <forward>0.999 0 0.0349</forward>
@@ -812,7 +812,7 @@
       <cla_stall>-0.7</cla_stall>
       <cda_stall>0.8362</cda_stall>
       <cma_stall>0</cma_stall>
-      <cp>-0.38 0.861 0</cp>
+      <cp>-0.556 0.861 0</cp>
       <area>0.603</area>
       <air_density>1.2</air_density>
       <forward>1 0 0</forward>
@@ -836,7 +836,7 @@
       <cla_stall>-0.7</cla_stall>
       <cda_stall>0.8362</cda_stall>
       <cma_stall>0</cma_stall>
-      <cp>-0.38 -0.861 0</cp>
+      <cp>-0.556 -0.861 0</cp>
       <area>0.603</area>
       <air_density>1.2</air_density>
       <forward>1 0 0</forward>
@@ -855,7 +855,7 @@
       <cla_stall>-0.5</cla_stall>
       <cda_stall>0.5</cda_stall>
       <cma_stall>0</cma_stall>
-      <cp>-0.58 1.8 0.1</cp>
+      <cp>-0.77 1.8 0.1</cp>
       <area>0.094</area>
       <air_density>1.2</air_density>
       <forward>1 0 0</forward>
@@ -872,7 +872,7 @@
       <cla_stall>-0.5</cla_stall>
       <cda_stall>0.5</cda_stall>
       <cma_stall>0</cma_stall>
-      <cp>-0.58 -1.8 0.1</cp>
+      <cp>-0.77 -1.8 0.1</cp>
       <area>0.094</area>
       <air_density>1.2</air_density>
       <forward>1 0 0</forward>
