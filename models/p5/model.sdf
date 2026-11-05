@@ -763,8 +763,8 @@
       <cla_stall>-0.95</cla_stall>
       <cda_stall>0.8362</cda_stall>
       <cma_stall>0</cma_stall>
-      <cp>0.57 0.28 0</cp>
-      <area>0.5</area>
+      <cp>1.19 0.395 0</cp>
+      <area>0.249</area>
       <air_density>1.2</air_density>
       <forward>0.999 0 0.0349</forward>
       <upward>0 0 1</upward>
@@ -787,8 +787,8 @@
       <cla_stall>-0.95</cla_stall>
       <cda_stall>0.8362</cda_stall>
       <cma_stall>0</cma_stall>
-      <cp>0.57 -0.28 0</cp>
-      <area>0.5</area>
+      <cp>1.19 -0.395 0</cp>
+      <area>0.249</area>
       <air_density>1.2</air_density>
       <forward>0.999 0 0.0349</forward>
       <upward>0 0 1</upward>
@@ -812,8 +812,8 @@
       <cla_stall>-0.7</cla_stall>
       <cda_stall>0.8362</cda_stall>
       <cma_stall>0</cma_stall>
-      <cp>-0.38 0.5 0</cp>
-      <area>1</area>
+      <cp>-0.38 0.861 0</cp>
+      <area>0.603</area>
       <air_density>1.2</air_density>
       <forward>1 0 0</forward>
       <upward>0 0 1</upward>
@@ -836,14 +836,48 @@
       <cla_stall>-0.7</cla_stall>
       <cda_stall>0.8362</cda_stall>
       <cma_stall>0</cma_stall>
-      <cp>-0.38 -0.5 0</cp>
-      <area>1</area>
+      <cp>-0.38 -0.861 0</cp>
+      <area>0.603</area>
       <air_density>1.2</air_density>
       <forward>1 0 0</forward>
       <upward>0 0 1</upward>
       <link_name>base_link</link_name>
       <control_joint_name>servo_3</control_joint_name>
       <control_joint_rad_to_cl>-0.898</control_joint_rad_to_cl>
+    </plugin>
+    <!-- ESTIMATE (2026-11-05): winglet from P5_Klappen_final.avl, upper+lower combined, replace with CAD values -->
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <a0>0</a0>
+      <cla>3.5</cla>
+      <cda>0.05</cda>
+      <cma>0</cma>
+      <alpha_stall>0.35</alpha_stall>
+      <cla_stall>-0.5</cla_stall>
+      <cda_stall>0.5</cda_stall>
+      <cma_stall>0</cma_stall>
+      <cp>-0.58 1.8 0.1</cp>
+      <area>0.094</area>
+      <air_density>1.2</air_density>
+      <forward>1 0 0</forward>
+      <upward>0 1 0</upward>
+      <link_name>base_link</link_name>
+    </plugin>
+    <!-- ESTIMATE (2026-11-05): winglet from P5_Klappen_final.avl, upper+lower combined, replace with CAD values -->
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <a0>0</a0>
+      <cla>3.5</cla>
+      <cda>0.05</cda>
+      <cma>0</cma>
+      <alpha_stall>0.35</alpha_stall>
+      <cla_stall>-0.5</cla_stall>
+      <cda_stall>0.5</cda_stall>
+      <cma_stall>0</cma_stall>
+      <cp>-0.58 -1.8 0.1</cp>
+      <area>0.094</area>
+      <air_density>1.2</air_density>
+      <forward>1 0 0</forward>
+      <upward>0 1 0</upward>
+      <link_name>base_link</link_name>
     </plugin>
     <plugin
       filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
