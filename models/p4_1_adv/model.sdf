@@ -8,8 +8,18 @@
     <link name='base_link'>
       <pose>0 0 0.115 0 0 0</pose> <!-- Position of P2 Frame relative to inertial frame -->
       <inertial>
-        <pose> 0.5385 0 0.0277 0 0 0</pose> <!-- Position of inertia tensor relative to base_link frame (center of gravity) -->
-        <mass>3.700</mass>
+        <!-- CG x from the ground measurement of 2026-12-06 (Prince; wiki "P4.1 - design data",
+             link/598, Mass and balance): 0.72 m behind the nose tip. The nose tip of the body mesh
+             (P2 mesh, P4.1 is nearly the same shape) is at model x = 1.28, so the CG is at model
+             x = 0.56 for the whole model (base_link 0.5610 with the rotor masses). CG y is not measured
+             on the ground: taken from the hover trim (C16; F9 gives 6.1 cm right, wiki 6-7 cm),
+             6.5 cm right = gz y -0.065.
+             NOTE: the hover trim of F9 puts the CG 7.9 cm behind the rotor origin (model x 0.556), i.e.
+             at x ~0.477, about 8 cm behind this value. Unresolved; see the wiki's "What to measure next". -->
+        <pose> 0.5610 -0.0653 0.0277 0 0 0</pose> <!-- Position of inertia tensor relative to base_link frame (center of gravity) -->
+        <!-- Take-off mass 7.05 kg measured with the 16000 mAh 4S pack (wiki link/598).
+             base_link 7.015 + 7 rotors x 0.005 = 7.05 kg in total. -->
+        <mass>7.015</mass>
         <inertia> <!-- Inertia characteristics of base_link -->
           <!-- Seems to be right. Check with structure/PD team-->
           <ixx>0.3673</ixx>
@@ -780,9 +790,11 @@
       <a0>0.0</a0>
       <CL0>0.18735</CL0>
       <Cem0>0.0414</Cem0>
-      <!-- TODO: AVL is inviscid (CDvis = 0). Placeholder profile drag; fit from
-           cruise flight logs (throttle vs. airspeed in level flight). -->
-      <CD0>0.04</CD0>
+      <!-- Profile drag from the Drag_Polars sheet (Prince, updated workbook 2026-12-12):
+           total polar CD = 0.034 + 0.076*CL^2. The induced part (0.073*CL^2) is computed by
+           the plugin from AR and eff, so only the constant goes here. It includes an ASSUMED
+           fuselage/boom/interference drag of 0.020; check against cruise throttle in flight logs. -->
+      <CD0>0.034</CD0>
 
       <!-- Alpha derivatives [1/rad] (drag vs alpha comes from CL^2/(pi*AR*eff)) -->
       <CLa>4.436351</CLa>
@@ -817,9 +829,10 @@
       <Cemr>0.0</Cemr>
       <Cenr>-0.08541</Cenr>
 
-      <!-- TODO: stall not in AVL sheet yet (Prince working on it).
-           alpha_stall ~12 deg; the *_stall slopes are advanced_plane presets. -->
-      <alpha_stall>0.21</alpha_stall>
+      <!-- Stall sheet (Prince, 2026-12-12): CL_max 1.2, trimmed stall alpha 13.1 deg (linear AVL
+           extrapolation; 13-14.5 deg with viscous lift-slope reduction). 0.228 rad = 13.1 deg, which
+           matches CL0 + CLa*alpha = 1.2 here. TODO: the *_stall slopes are still advanced_plane presets. -->
+      <alpha_stall>0.228</alpha_stall>
       <CLa_stall>-3.85</CLa_stall>
       <CDa_stall>-0.9233984055</CDa_stall>
       <Cema_stall>0.0</Cema_stall>
@@ -907,6 +920,12 @@
 
 <!-- Motor Models -->
     <!-- Motor 0 -->
+    <!-- Motor thrust (hover rotors and pusher: same drive, T-Motor AT2814 KV1050 + APC 11x4.5MR):
+         PX4 sends the ESC output in [SIM_GZ_EC_MIN, SIM_GZ_EC_MAX] = [106, 1000] as rad/s, thrust = motorConstant * w^2.
+         motorConstant 2.661e-05 with EC_MIN 106 (airframe 6007) fits the 2026-12-03 bench curve as PX4 models it
+         (26.3 N at full command, THR_MDL_FAC 0.75) within about 1 % from 20 to 100 % command; 26.6 N at full command.
+         Wiki: P4.1 - design data (link/598), bench link/592. maxRotVelocity is only a clamp above 1000.
+         The pusher flies an 11x4.7 (about +4 %), not modelled. -->
     <plugin
         filename="gz-sim-multicopter-motor-model-system"
         name="gz::sim::systems::MulticopterMotorModel">
@@ -916,8 +935,8 @@
       <timeConstantUp>0.0125</timeConstantUp>
       <timeConstantDown>0.025</timeConstantDown>
       <maxRotVelocity>1500</maxRotVelocity>
-      <motorConstant>2e-05</motorConstant>
-      <momentConstant>0.06</momentConstant>
+      <motorConstant>2.661e-05</motorConstant>
+      <momentConstant>0.015</momentConstant>
       <commandSubTopic>command/motor_speed</commandSubTopic>
       <motorNumber>0</motorNumber>
       <rotorDragCoefficient>0.000106428</rotorDragCoefficient>
@@ -935,8 +954,8 @@
       <timeConstantUp>0.0125</timeConstantUp>
       <timeConstantDown>0.025</timeConstantDown>
       <maxRotVelocity>1500</maxRotVelocity>
-      <motorConstant>2e-05</motorConstant>
-      <momentConstant>0.06</momentConstant>
+      <motorConstant>2.661e-05</motorConstant>
+      <momentConstant>0.015</momentConstant>
       <commandSubTopic>command/motor_speed</commandSubTopic>
       <motorNumber>1</motorNumber>
       <rotorDragCoefficient>0.000106428</rotorDragCoefficient>
@@ -954,8 +973,8 @@
       <timeConstantUp>0.0125</timeConstantUp>
       <timeConstantDown>0.025</timeConstantDown>
       <maxRotVelocity>1500</maxRotVelocity>
-      <motorConstant>2e-05</motorConstant>
-      <momentConstant>0.06</momentConstant>
+      <motorConstant>2.661e-05</motorConstant>
+      <momentConstant>0.015</momentConstant>
       <commandSubTopic>command/motor_speed</commandSubTopic>
       <motorNumber>2</motorNumber>
       <rotorDragCoefficient>0.000106428</rotorDragCoefficient>
@@ -973,8 +992,8 @@
       <timeConstantUp>0.0125</timeConstantUp>
       <timeConstantDown>0.025</timeConstantDown>
       <maxRotVelocity>1500</maxRotVelocity>
-      <motorConstant>2e-05</motorConstant>
-      <momentConstant>0.06</momentConstant>
+      <motorConstant>2.661e-05</motorConstant>
+      <momentConstant>0.015</momentConstant>
       <commandSubTopic>command/motor_speed</commandSubTopic>
       <motorNumber>3</motorNumber>
       <rotorDragCoefficient>0.000106428</rotorDragCoefficient>
@@ -992,8 +1011,8 @@
       <timeConstantUp>0.0125</timeConstantUp>
       <timeConstantDown>0.025</timeConstantDown>
       <maxRotVelocity>1500</maxRotVelocity>
-      <motorConstant>2e-05</motorConstant>
-      <momentConstant>0.06</momentConstant>
+      <motorConstant>2.661e-05</motorConstant>
+      <momentConstant>0.015</momentConstant>
       <commandSubTopic>command/motor_speed</commandSubTopic>
       <motorNumber>4</motorNumber>
       <rotorDragCoefficient>0.000106428</rotorDragCoefficient>
@@ -1011,8 +1030,8 @@
       <timeConstantUp>0.0125</timeConstantUp>
       <timeConstantDown>0.025</timeConstantDown>
       <maxRotVelocity>1500</maxRotVelocity>
-      <motorConstant>2e-05</motorConstant>
-      <momentConstant>0.06</momentConstant>
+      <motorConstant>2.661e-05</motorConstant>
+      <momentConstant>0.015</momentConstant>
       <commandSubTopic>command/motor_speed</commandSubTopic>
       <motorNumber>5</motorNumber>
       <rotorDragCoefficient>0.000106428</rotorDragCoefficient>
@@ -1030,7 +1049,7 @@
       <timeConstantUp>0.0125</timeConstantUp>
       <timeConstantDown>0.025</timeConstantDown>
       <maxRotVelocity>3500</maxRotVelocity>
-      <motorConstant>2e-05</motorConstant>
+      <motorConstant>2.661e-05</motorConstant>
       <momentConstant>0.01</momentConstant>
       <commandSubTopic>command/motor_speed</commandSubTopic>
       <motorNumber>6</motorNumber>
