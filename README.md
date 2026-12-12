@@ -28,6 +28,22 @@ git commit -m "Update PX4-gazebo-models submodule"
 git push
 ```
 
+## Saved SITL parameters (`parameters.bson`)
+
+PX4 SITL saves parameter values between runs in `build/px4_sitl_default/rootfs/parameters.bson` (plus `parameters_backup.bson`), like a Pixhawk keeps its parameters after a reboot. It holds every value that differs from the default: values changed in QGroundControl or with `param set`, and values PX4 saves itself, such as calibrations.
+
+At startup these saved values override the defaults that the airframe file sets with `param set-default`. So after changing an airframe file (for example `6007_gz_p4_1_adv`) or switching branches, an old saved value can silently replace the new default.
+
+Delete both files before running the simulation after such a change, so PX4 starts from the airframe defaults:
+
+```bash
+cd PX4-Autopilot
+rm -f build/px4_sitl_default/rootfs/parameters.bson build/px4_sitl_default/rootfs/parameters_backup.bson
+make px4_sitl gz_p4_1_adv
+```
+
+This also discards any parameter changes you made in QGroundControl during earlier simulation runs.
+
 ---
 
 ## Upstream README
